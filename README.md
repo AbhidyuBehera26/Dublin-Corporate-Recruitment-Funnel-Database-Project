@@ -1,10 +1,5 @@
 # Dublin Corporate Recruitment Funnel & Database Project (COMP2021)
 
-**Student:** Abhidyu Behera (ID: 21208765)  
-**Module:** COMP2021 – Database Systems  
-**Location:** Dublin, Ireland  
-**Tools Used:** MySQL 8.0 | Python 3.13 | Power BI Desktop & DAX | Matplotlib  
-
 ---
 
 ## Project Overview
