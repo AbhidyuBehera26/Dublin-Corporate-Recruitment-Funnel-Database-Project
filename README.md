@@ -1,4 +1,4 @@
-# Dublin Corporate Recruitment Funnel & Database Project (COMP2021)
+# Dublin Corporate Recruitment Funnel & Database Project
 
 ---
 
@@ -7,8 +7,8 @@
 This project is a relational database for tracking job applications in Dublin, with charts and a Power BI dashboard.
 
 The data comes from two places:
-* **Real Reference Data:** I made a table of **80 real companies** across 11 sectors (Tech, Finance, Pharma, Consulting, etc.). All 80 names appear in the Department of Enterprise, Tourism and Employment (DETE) list of employment permits issued to companies in 2024. The locations, founding years and employee counts are approximate.
-* **Simulated Application Data:** Because real candidate applications are confidential, I wrote a Python script (`build_pipeline.py`) that generates **2,250 simulated applications** across 350 candidates and 207 job positions. The script compares candidate skills with the skills each job needs. The success rates at each stage are my own assumptions.
+* **Real Reference Data:** I made a table of **80 real companies** across 11 sectors (Tech, Finance, Pharma, Consulting, etc.). All 80 names appear in the Department of Enterprise, Tourism and Employment (DETE) 2024 employment permit list. The locations, founding years and employee counts are approximate.
+* **Simulated Application Data:** Because real candidate applications are confidential, I wrote a Python script (`build_pipeline.py`) that generates **2,250 simulated applications** across 350 candidates and 207 job positions. The script compares candidate skills with each job's required skills. The success rates at each stage are my own assumptions.
 
 The main components of the project are:
 1. **Relational Database Design (MySQL 8.0):** A normalised 3NF database (8 tables) with foreign key constraints, 7 stored procedures, and 3 SQL views.
@@ -117,7 +117,7 @@ The relational database is designed in **Third Normal Form (3NF)** to avoid repe
 ![ER diagram](er_diagram.png)
 
 ### Relational Tables:
-1. `company`: 80 employers with sector, address, founded year, and employee count.
+1. `company`: 80 employers with sector, address, founding year, and employee count.
 2. `candidate`: 350 job seekers with names, contact details, and Dublin addresses.
 3. `skill`: 20 technical and commercial skills (Python, SQL, Cloud, DevOps, Regulatory Compliance, etc.).
 4. `candidate_skill`: Links candidates to their skills (many-to-many).
