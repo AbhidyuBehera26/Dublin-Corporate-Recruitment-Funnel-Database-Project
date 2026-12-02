@@ -19,9 +19,12 @@ def make_copy(folder, multiplier, seed):
         lines = f.readlines()
 
     new_lines = []
+    seeds = 0
+    probs = 0
     for line in lines:
-        if "random.seed(42)" in line:
+        if line.strip() == "random.seed(42)":  # not the comment that mentions it
             line = line.replace("42", str(seed))
+            seeds += 1
 
         # The rates are on lines like "shortlist_prob = 0.15"
         parts = line.split("_prob = ")
@@ -29,8 +32,14 @@ def make_copy(folder, multiplier, seed):
             rate = float(parts[1]) * multiplier
             rate = min(rate, 1.0)  # a rate cannot be more than 100%
             line = parts[0] + "_prob = " + str(rate) + "\n"
+            probs += 1
 
         new_lines.append(line)
+
+    # Stop if build_pipeline.py changed and the edits above no longer apply
+    if seeds != 1 or probs != 10:
+        sys.exit(f"Expected 1 seed line and 10 rate lines in build_pipeline.py, "
+                 f"found {seeds} and {probs}")
 
     with open(os.path.join(folder, "build_pipeline.py"), "w", encoding="utf-8") as f:
         f.writelines(new_lines)
@@ -81,25 +90,24 @@ def run_once(folder, multiplier, seed):
 
 
 def main():
-    folder = tempfile.mkdtemp()
-    shutil.copy(os.path.join(base_dir, "ie-companies.csv"), folder)
+    # The temporary folder is deleted at the end, even if a run fails
+    with tempfile.TemporaryDirectory() as folder:
+        shutil.copy(os.path.join(base_dir, "ie-companies.csv"), folder)
 
-    print("Average of 30 runs (%)")
-    print("              Offer rate by match score")
-    print("Rates    Shortlist  Interview   Offer      Low   Middle     High")
+        print("Average of 30 runs (%)")
+        print("              Offer rate by match score")
+        print("Rates    Shortlist  Interview   Offer      Low   Middle     High")
 
-    for multiplier in [0.8, 0.9, 1.0, 1.1, 1.2]:
-        totals = [0, 0, 0, 0, 0, 0]
-        for seed in range(1, 31):
-            result = run_once(folder, multiplier, seed)
-            for i in range(6):
-                totals[i] += result[i]
+        for multiplier in [0.8, 0.9, 1.0, 1.1, 1.2]:
+            totals = [0, 0, 0, 0, 0, 0]
+            for seed in range(1, 31):
+                result = run_once(folder, multiplier, seed)
+                for i in range(6):
+                    totals[i] += result[i]
 
-        avg = [t / 30 for t in totals]
-        print(f"x {multiplier:<6}{avg[0]:10.1f}{avg[1]:11.1f}{avg[2]:8.1f}"
-              f"{avg[3]:9.1f}{avg[4]:9.1f}{avg[5]:9.1f}")
-
-    shutil.rmtree(folder)  # delete the temporary folder
+            avg = [t / 30 for t in totals]
+            print(f"x {multiplier:<6}{avg[0]:10.1f}{avg[1]:11.1f}{avg[2]:8.1f}"
+                  f"{avg[3]:9.1f}{avg[4]:9.1f}{avg[5]:9.1f}")
 
 
 if __name__ == "__main__":

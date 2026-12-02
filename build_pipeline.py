@@ -126,7 +126,7 @@ def main():
 
     for comp in companies:
         sector = comp["sector"]
-        templates = sector_templates.get(sector, sector_templates["Technology"])
+        templates = sector_templates[sector]  # unknown sector name stops the script
         
         # Larger companies open 3 roles, smaller open 2
         role_count = 3 if comp["employee_count"] >= 1500 else 2
